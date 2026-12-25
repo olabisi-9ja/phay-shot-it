@@ -3,11 +3,11 @@
 import { useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useIsoLayoutEffect } from "@/hooks/useIsoLayoutEffect";
-import { PHOTOS } from "@/lib/catalog";
+import { HERO_PHOTO } from "@/lib/catalog";
 import { prefersReducedMotion } from "@/lib/motion";
 import Photo from "@/components/Photo";
 
-const PHOTO = PHOTOS.p22;
+const PHOTO = HERO_PHOTO;
 
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
