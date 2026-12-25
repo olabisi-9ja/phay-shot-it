@@ -2,15 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { bus, EVENTS } from "@/lib/bus";
+import { HERO_PHOTO, largestSrc, srcSetFor } from "@/lib/catalog";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const MIN_TIME = 1250; // never artificially long - the curtain lifts when ready (Playbook §26)
-const PRELOADS = [
-  "/images/lagos-rain-neon-nocturne-1376w.webp",
-  "/images/lagos-rain-neon-nocturne-800w.webp",
-  "/images/lagos-shrine-concert-hands-1376w.webp",
-  "/images/lagos-studio-red-portrait-928w.webp",
-];
+/** What the first screen shows, in the size the page itself will pick. */
+const PRELOADS = [HERO_PHOTO];
 
 export default function Loader() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -33,12 +30,14 @@ export default function Loader() {
     let raf = 0;
     let finished = false;
 
-    PRELOADS.forEach((src) => {
+    PRELOADS.forEach((photo) => {
       const img = new Image();
       img.onload = img.onerror = () => {
         loadedCount++;
       };
-      img.src = src;
+      img.sizes = "100vw";
+      img.srcset = srcSetFor(photo);
+      img.src = largestSrc(photo);
     });
     let fontsReady = false;
     document.fonts?.ready.then(() => {

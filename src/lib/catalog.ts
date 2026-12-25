@@ -647,6 +647,9 @@ export const srcSetFor = (p: Photo) =>
   p.widths.map((w) => `/images/${p.src}-${w}w.webp ${w}w`).join(", ");
 export const largestSrc = (p: Photo) => `/images/${p.src}-${p.widths[p.widths.length - 1]}w.webp`;
 
+/** The opening frame: the hero shows it, and the loader waits for it. */
+export const HERO_PHOTO = PHOTOS.p22;
+
 /* --- collections --- */
 
 export type Collection = {
