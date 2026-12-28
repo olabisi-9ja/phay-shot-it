@@ -2619,6 +2619,10 @@ html.anim-ready .rev-fade {
   text-decoration: none;
   transition: transform 0.2s var(--ease-out);
 }
+/* outranks the faint label colour set by .pricing__price .u-mono */
+.pricing__price .pricing__book-btn {
+  color: var(--ink);
+}
 .pricing__book-btn:hover {
   transform: translateY(-2px);
 }
